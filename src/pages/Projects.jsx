@@ -72,9 +72,9 @@ const Projects = () => {
     <div className="container section">
       <h2 className="section-title animate-fade-in">My <span className="gradient-text">Projects</span></h2>
       
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
         {projects.map((project, index) => (
-          <div key={index} className={`glass animate-fade-in delay-${(index + 1) * 100}`} style={{ padding: '2rem', borderRadius: '1rem', display: 'flex', flexDirection: 'column', transition: 'all 0.3s ease' }}
+          <div key={index} className={`glass project-card animate-fade-in delay-${(index + 1) * 100}`} style={{ display: 'flex', flexDirection: 'column' }}
                onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-10px)'}
                onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
             <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{project.title}</h3>
@@ -90,7 +90,7 @@ const Projects = () => {
               ))}
             </div>
             
-            <div style={{ display: 'flex', gap: '1rem' }}>
+            <div className="project-buttons">
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', flex: 1 }}>
                 <FaGithub size={16} /> Code
               </a>

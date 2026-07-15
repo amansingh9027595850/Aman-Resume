@@ -1,4 +1,4 @@
-import { User, Code, Server, Layout } from 'lucide-react';
+import { Code, Server, Layout } from 'lucide-react';
 import { GitHubCalendar } from 'react-github-calendar';
 import { SiCplusplus, SiJavascript, SiMongodb, SiTailwindcss, SiExpress } from 'react-icons/si';
 import { FaNodeJs, FaReact, FaGitAlt, FaPython, FaBootstrap, FaWordpress } from 'react-icons/fa';
@@ -29,8 +29,8 @@ const About = () => {
     <div className="container section">
       <h2 className="section-title animate-fade-in">About <span className="gradient-text">Me</span></h2>
       
-      <div className="animate-fade-in delay-100" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', marginBottom: '4rem' }}>
-        <div className="glass" style={{ padding: '2rem', borderRadius: '1rem' }}>
+      <div className="animate-fade-in delay-100 about-grid">
+        <div className="glass about-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
             <img 
               src={heroImg} 
@@ -59,7 +59,7 @@ const About = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Core Skills</h3>
           {skills.map((skill, index) => (
-            <div key={index} className="glass" style={{ padding: '1.5rem', borderRadius: '1rem', display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
+            <div key={index} className="glass about-skill-card">
               <div style={{ padding: '1rem', background: 'var(--surface)', borderRadius: '0.75rem' }}>
                 {skill.icon}
               </div>
@@ -73,9 +73,9 @@ const About = () => {
       </div>
       <div className="animate-fade-in delay-200" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '2rem', marginBottom: '2rem' }}>
         <h3 style={{ fontSize: '1.75rem', marginBottom: '2rem' }}>Professional <span className="gradient-text">Skillset</span></h3>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1rem', maxWidth: '800px' }}>
+        <div className="tech-skills-container">
           {techSkills.map((skill, index) => (
-            <div key={index} className="glass" style={{ padding: '1rem 2rem', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', minWidth: '150px', transition: 'all 0.3s ease', cursor: 'default' }} 
+            <div key={index} className="glass tech-skill-item" 
                  onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-5px)'; e.currentTarget.style.borderColor = 'var(--accent-color)'; }}
                  onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.borderColor = 'var(--glass-border)'; }}>
               {skill.icon}
@@ -86,7 +86,7 @@ const About = () => {
       </div>
       <div className="animate-fade-in delay-300" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '4rem' }}>
         <h3 style={{ fontSize: '1.75rem', marginBottom: '2rem' }}>My GitHub <span className="gradient-text">Contributions</span></h3>
-        <div className="glass" style={{ padding: '2rem', borderRadius: '1rem', width: '100%', overflowX: 'auto', display: 'flex', justifyContent: 'center' }}>
+        <div className="glass calendar-container">
           <GitHubCalendar 
             username="amansingh9027595850" 
             colorScheme="dark"

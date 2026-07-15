@@ -5,17 +5,17 @@ import heroImg from '../assets/aman_singh.png';
 
 const Home = () => {
   return (
-    <div style={{ paddingBottom: '6rem' }}>
-      <div className="container" style={{ minHeight: 'calc(100vh - 4rem)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap-reverse', gap: '4rem', padding: '4rem 2rem' }}>
-        <div style={{ flex: '1 1 500px', maxWidth: '700px' }}>
-          <h1 className="animate-fade-in" style={{ fontSize: '4rem', marginBottom: '1rem', lineHeight: '1.1' }}>
+    <div style={{ paddingBottom: '3rem' }}>
+      <div className="container" style={{ minHeight: 'calc(100vh - 4rem)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap-reverse', gap: '3rem', paddingTop: '2rem', paddingBottom: '2rem' }}>
+        <div className="home-hero-text">
+          <h1 className="animate-fade-in home-title">
             Hi, I'm <br />
             <span className="gradient-text">Aman Singh</span>
           </h1>
-          <p className="animate-fade-in delay-100" style={{ fontSize: '1.5rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+          <p className="animate-fade-in delay-100 home-subtitle">
             A passionate software developer building modern, responsive, and dynamic web applications.
           </p>
-          <div className="animate-fade-in delay-200" style={{ display: 'flex', gap: '1rem' }}>
+          <div className="animate-fade-in delay-200 home-buttons">
             <Link to="/projects" className="btn btn-primary">
               View My Work <ArrowRight size={20} />
             </Link>

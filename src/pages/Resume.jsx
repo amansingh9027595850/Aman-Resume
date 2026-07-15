@@ -27,14 +27,14 @@ const Resume = () => {
 
   return (
     <div className="container section">
-      <div className="animate-fade-in" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3rem', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="animate-fade-in resume-header">
         <h2 className="section-title" style={{ marginBottom: 0 }}>My <span className="gradient-text">Resume</span></h2>
         <a href="/Aman_Singh_Resume.pdf" download="Aman_Singh_Resume.pdf" className="btn btn-primary">
           <Download size={20} /> Download PDF
         </a>
       </div>
       
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
         
         {/* Experience Section */}
         <div className="animate-fade-in delay-100">
@@ -45,9 +45,9 @@ const Resume = () => {
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             {experience.map((exp, index) => (
-              <div key={index} className="glass" style={{ padding: '2rem', borderRadius: '1rem', borderLeft: '4px solid var(--accent-color)' }}>
+              <div key={index} className="glass resume-card">
                 <h4 style={{ fontSize: '1.25rem', marginBottom: '0.25rem' }}>{exp.role}</h4>
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent-color)', fontSize: '0.9rem', marginBottom: '1rem' }}>
+                <div className="resume-item-header">
                   <span>{exp.company}</span>
                   <span>{exp.period}</span>
                 </div>
@@ -66,9 +66,9 @@ const Resume = () => {
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             {education.map((edu, index) => (
-              <div key={index} className="glass" style={{ padding: '2rem', borderRadius: '1rem', borderLeft: '4px solid var(--accent-color)' }}>
+              <div key={index} className="glass resume-card">
                 <h4 style={{ fontSize: '1.25rem', marginBottom: '0.25rem' }}>{edu.degree}</h4>
-                <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--accent-color)', fontSize: '0.9rem', marginBottom: '1rem' }}>
+                <div className="resume-item-header">
                   <span>{edu.institution}</span>
                   <span>{edu.period}</span>
                 </div>
@@ -79,10 +79,9 @@ const Resume = () => {
         </div>
         </div>
 
-      {/* PDF Resume Viewer */}
-      <div className="animate-fade-in delay-300" style={{ marginTop: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div className="animate-fade-in delay-300 resume-preview-wrapper" style={{ marginTop: '4rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <h3 style={{ fontSize: '1.75rem', marginBottom: '2rem' }}>Resume <span className="gradient-text">Preview</span></h3>
-        <div className="glass" style={{ width: '100%', maxWidth: '800px', height: '600px', borderRadius: '1rem', overflow: 'hidden', padding: '0.5rem' }}>
+        <div className="glass resume-preview-container">
           <iframe 
             src="/Aman_Singh_Resume.pdf" 
             width="100%" 
@@ -91,6 +90,18 @@ const Resume = () => {
             title="Aman Singh Resume"
           />
         </div>
+      </div>
+
+      {/* Mobile Download CTA */}
+      <div className="mobile-download-cta glass" style={{ flexDirection: 'column', alignItems: 'center', padding: '2rem', borderRadius: '1rem', marginTop: '3rem', textAlign: 'center' }}>
+        <Download size={40} className="gradient-text" style={{ marginBottom: '1rem' }} />
+        <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>View Full Resume</h3>
+        <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
+          Download the PDF to view my complete experience, education, and credentials.
+        </p>
+        <a href="/Aman_Singh_Resume.pdf" download="Aman_Singh_Resume.pdf" className="btn btn-primary" style={{ width: '100%', maxWidth: '280px' }}>
+          Download PDF
+        </a>
       </div>
     </div>
   );

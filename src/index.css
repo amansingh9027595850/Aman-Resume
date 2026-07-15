@@ -233,3 +233,328 @@ body::after {
   }
 }
 
+/* --- RESPONSIVE WORK & UTILITIES --- */
+
+/* Mobile Navigation Toggle Button */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  z-index: 101;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Home Page Responsive Styles */
+.home-hero-text {
+  flex: 1 1 300px;
+  max-width: 700px;
+}
+
+.home-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.home-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* About Page Responsive Styles */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.about-card {
+  padding: 2rem;
+  border-radius: 1rem;
+}
+
+.about-skill-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.tech-skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 800px;
+}
+
+.tech-skill-item {
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-width: 150px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.calendar-container {
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* Projects Page Responsive Styles */
+.project-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.project-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Resume Page Responsive Styles */
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.resume-card {
+  padding: 2rem;
+  border-radius: 1rem;
+  border-left: 4px solid var(--accent-color);
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent-color);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.resume-preview-container {
+  width: 100%;
+  max-width: 800px;
+  height: 600px;
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.mobile-download-cta {
+  display: none !important;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .home-title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  /* Home Page Centering on Mobile */
+  .home-hero-text {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .home-title {
+    font-size: 2.75rem;
+  }
+  .home-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .home-buttons {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  /* Mobile Menu Drawer */
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .nav-links {
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 4rem);
+    background: var(--bg-color);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99;
+    padding: 2rem;
+    margin: 0;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  .nav-link {
+    font-size: 1.5rem;
+    padding: 0.75rem 2rem;
+    width: auto;
+  }
+  
+  .nav-link::after {
+    bottom: 0;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .calendar-container {
+    padding: 1rem;
+  }
+
+  .resume-preview-wrapper {
+    display: none !important;
+  }
+  
+  .mobile-download-cta {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  
+  .home-buttons .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .about-card {
+    padding: 1.25rem;
+  }
+
+  .about-skill-card {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .tech-skills-container {
+    gap: 0.75rem;
+  }
+
+  .tech-skill-item {
+    padding: 0.75rem 1.25rem;
+    min-width: 130px;
+    font-size: 0.95rem;
+  }
+
+  .project-card {
+    padding: 1.25rem;
+  }
+
+  .resume-card {
+    padding: 1.25rem;
+  }
+
+  .resume-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .resume-header .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .resume-item-header {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-title {
+    font-size: 2.25rem;
+  }
+  .home-subtitle {
+    font-size: 1.1rem;
+  }
+  .section-title {
+    font-size: 1.75rem;
+  }
+  .project-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .project-buttons a {
+    width: 100%;
+  }
+}
+
+
