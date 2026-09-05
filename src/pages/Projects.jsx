@@ -4,11 +4,32 @@ import { FaGithub } from 'react-icons/fa';
 const Projects = () => {
   const projects = [
     {
-      title: 'DigiSwarm-V1',
-      description: 'A complete React web application for a digital marketing agency and academy. Built using React, Vite, Tailwind CSS, and Framer Motion, it features interactive animations and an administrative dashboard.',
-      tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+      title: 'AI Chatbot -- Conversational Assistant',
+      description: 'A full-stack, AI-powered conversational agent capable of understanding, analyzing, and responding to user queries in real-time. Integrated OpenAI API/NLP models with custom Express backend and MongoDB schemas for conversation persistence.',
+      tech: ['React', 'Node.js', 'Express', 'MongoDB', 'OpenAI API'],
+      github: 'https://github.com/amansingh9027595850/Ai-Chatbot',
+      live: 'https://v0-ai-assistant-for-tasks-henna.vercel.app/'
+    },
+    {
+      title: 'DigiSwarm -- Agency Web Portal',
+      description: 'The official agency web platform for DigiSwarm, delivering interactive UI components, intuitive navigation, responsive multi-section layouts, and configured SEO metadata for enhanced organic visibility.',
+      tech: ['React.js', 'Tailwind CSS', 'JavaScript', 'HTML5', 'CSS3'],
       github: 'https://github.com/amansingh9027595850/DigiSwarm-V1',
       live: 'https://digi-swarm-v1.vercel.app/'
+    },
+    {
+      title: 'Live Contest Tracker',
+      description: 'Engineered a web application that consolidates and tracks competitive programming contest schedules from platforms like LeetCode, CodeChef, and Codeforces in real-time with background schedulers.',
+      tech: ['React', 'Node.js', 'Express', 'REST APIs', 'CSS'],
+      github: 'https://github.com/amansingh9027595850/ContestUpdates',
+      live: 'https://amansingh9027595850.github.io/ContestUpdates/'
+    },
+    {
+      title: 'Student Mark Management System',
+      description: 'A centralized academic record platform for instructors to record, track, and analyze student grading metrics. Features secure CRUD REST APIs and interactive performance indicator dashboards.',
+      tech: ['Node.js', 'Express', 'MongoDB', 'HTML5', 'CSS3', 'JavaScript'],
+      github: 'https://github.com/amansingh9027595850',
+      live: null
     },
     {
       title: 'CashiFy',
@@ -16,13 +37,6 @@ const Projects = () => {
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Valuation Engine'],
       github: 'https://github.com/amansingh9027595850/CashiFy',
       live: 'https://cashi-fy.vercel.app/'
-    },
-    {
-      title: 'Ai-Chatbot',
-      description: 'An AI-powered chatbot web application designed to simulate human conversation through text or speech, utilizing custom AI models and interactive chat interfaces.',
-      tech: ['React', 'JavaScript', 'AI APIs', 'CSS Modifiers'],
-      github: 'https://github.com/amansingh9027595850/Ai-Chatbot',
-      live: 'https://v0-ai-assistant-for-tasks-henna.vercel.app/'
     },
     {
       title: 'Yogsutra-Yogshala',
@@ -37,13 +51,6 @@ const Projects = () => {
       tech: ['HTML5', 'CSS3', 'JavaScript'],
       github: 'https://github.com/amansingh9027595850/MasalaClub',
       live: 'https://www.masalaclub.co.in/'
-    },
-    {
-      title: 'ContestUpdates',
-      description: 'A web utility designed to track and display updates for upcoming programming contests on major competitive coding platforms.',
-      tech: ['JavaScript', 'HTML5', 'CSS3', 'API Integration'],
-      github: 'https://github.com/amansingh9027595850/ContestUpdates',
-      live: 'https://amansingh9027595850.github.io/ContestUpdates/'
     },
     {
       title: 'Roshni Foundation',
@@ -74,7 +81,7 @@ const Projects = () => {
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
         {projects.map((project, index) => (
-          <div key={index} className={`glass project-card animate-fade-in delay-${(index + 1) * 100}`} style={{ display: 'flex', flexDirection: 'column' }}
+          <div key={index} className={`glass project-card animate-fade-in delay-${Math.min((index + 1) * 100, 400)}`} style={{ display: 'flex', flexDirection: 'column' }}
                onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-10px)'}
                onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
             <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{project.title}</h3>
@@ -94,9 +101,11 @@ const Projects = () => {
               <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', flex: 1 }}>
                 <FaGithub size={16} /> Code
               </a>
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', flex: 1 }}>
-                <ExternalLink size={16} /> Live Demo
-              </a>
+              {project.live && (
+                <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem', flex: 1 }}>
+                  <ExternalLink size={16} /> Live Demo
+                </a>
+              )}
             </div>
           </div>
         ))}

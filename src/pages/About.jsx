@@ -1,6 +1,6 @@
 import { Code, Server, Layout } from 'lucide-react';
 import { GitHubCalendar } from 'react-github-calendar';
-import { SiCplusplus, SiJavascript, SiMongodb, SiTailwindcss, SiExpress } from 'react-icons/si';
+import { SiCplusplus, SiJavascript, SiMongodb, SiTailwindcss, SiExpress, SiMysql, SiPostman } from 'react-icons/si';
 import { FaNodeJs, FaReact, FaGitAlt, FaPython, FaBootstrap, FaWordpress } from 'react-icons/fa';
 import heroImg from '../assets/aman_singh.png';
 
@@ -12,15 +12,17 @@ const About = () => {
   ];
 
   const techSkills = [
-    { name: 'C++', icon: <SiCplusplus size={24} /> },
     { name: 'JavaScript', icon: <SiJavascript size={24} /> },
-    { name: 'Node.js', icon: <FaNodeJs size={24} /> },
     { name: 'React.js', icon: <FaReact size={24} /> },
+    { name: 'Node.js', icon: <FaNodeJs size={24} /> },
     { name: 'Express.js', icon: <SiExpress size={24} /> },
     { name: 'MongoDB', icon: <SiMongodb size={24} /> },
-    { name: 'Git', icon: <FaGitAlt size={24} /> },
-    { name: 'Python', icon: <FaPython size={24} /> },
+    { name: 'MySQL', icon: <SiMysql size={24} /> },
     { name: 'Tailwind CSS', icon: <SiTailwindcss size={24} /> },
+    { name: 'Python', icon: <FaPython size={24} /> },
+    { name: 'C++', icon: <SiCplusplus size={24} /> },
+    { name: 'Git & GitHub', icon: <FaGitAlt size={24} /> },
+    { name: 'Postman', icon: <SiPostman size={24} /> },
     { name: 'Bootstrap', icon: <FaBootstrap size={24} /> },
     { name: 'WordPress', icon: <FaWordpress size={24} /> }
   ];
@@ -47,12 +49,10 @@ const About = () => {
             <h3 style={{ fontSize: '1.5rem' }}>My Background</h3>
           </div>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-            I am a dedicated <span className="highlight">software developer</span> with a strong foundation in <span className="highlight">modern web technologies</span>. 
-            I love turning complex problems into simple, beautiful, and intuitive designs.
+            I am an aspiring <span className="highlight">Full-Stack Developer</span> with foundational knowledge in the <span className="highlight">MERN stack</span> and hands-on experience building modern, scalable web applications.
           </p>
           <p style={{ color: 'var(--text-secondary)' }}>
-            When I'm not coding, I'm exploring new technologies, contributing to open-source projects, 
-            or seeking inspiration for my next big idea.
+            Enthusiastic about mastering modern development practices, optimizing user experiences, and contributing to scalable real-world projects. When I'm not coding, I'm exploring new technologies, competitive programming, or building developer tools.
           </p>
         </div>
         
